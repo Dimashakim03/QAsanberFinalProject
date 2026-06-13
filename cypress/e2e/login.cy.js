@@ -46,20 +46,24 @@ describe('Login Feature', () => {
   })
 
   it('TC06 Username & Password Salah', () => {
-    login.login('user', 'pass')
+  cy.url().should('include', '/auth/login')
 
-    cy.get('.oxd-alert-content')
-      .should('be.visible')
-  })
+  login.login('user', 'pass')
 
-  it('TC07 Logout', () => {
-    login.login('Admin', 'admin123')
+  cy.get('.oxd-alert-content')
+    .should('be.visible')
+})
 
-    cy.get('.oxd-userdropdown-tab').click()
-    cy.contains('Logout').click()
+ it('TC07 Logout', () => {
+  login.login('Admin', 'admin123')
 
-    cy.url().should('include', '/auth/login')
-  })
+  cy.url().should('include', '/dashboard')
+
+  cy.get('.oxd-userdropdown-tab').click()
+  cy.contains('Logout').click()
+
+  cy.url().should('include', '/auth/login')
+})
 
   it('TC08 Refresh Dashboard', () => {
     login.login('Admin', 'admin123')

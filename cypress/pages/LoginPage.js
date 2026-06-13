@@ -8,13 +8,19 @@ class LoginPage {
     cy.visit('/web/index.php/auth/login')
   }
 
-  inputUsername(username) {
-    cy.get(this.usernameField).clear().type(username)
-  }
+inputUsername(username) {
+  cy.get(this.usernameField, { timeout: 10000 })
+    .should('be.visible')
+    .clear()
+    .type(username)
+}
 
-  inputPassword(password) {
-    cy.get(this.passwordField).clear().type(password)
-  }
+inputPassword(password) {
+  cy.get(this.passwordField, { timeout: 10000 })
+    .should('be.visible')
+    .clear()
+    .type(password)
+}
 
   clickLogin() {
     cy.get(this.loginButton).click()
